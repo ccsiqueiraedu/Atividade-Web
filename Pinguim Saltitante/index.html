@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Pinguim Saltitante</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #001f3f;
+    }
+    canvas {
+      display: block;
+      background: linear-gradient(to top, #001f3f, #0074D9);
+    }
+  </style>
+</head>
+<body>
+<canvas id="gameCanvas" width="800" height="400"></canvas>
+
+<script>
+  const canvas = document.getElementById("gameCanvas");
+  const ctx = canvas.getContext("2d");
+
+  const pinguim = {
+    x: 100,
+    y: 300,
+    largura: 40,
+    altura: 40,
+    cor: "white",
+    velocidadeY: 0,
+    noChao: true
+  };
+
+  const gravidade = 0.8;
+  const forcaPulo = -12;
+
+  function desenharPinguim() {
+    ctx.fillStyle = pinguim.cor;
+    ctx.beginPath();
+    ctx.arc(pinguim.x + 20, pinguim.y + 20, 20, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "black";
+    ctx.beginPath();
+    ctx.arc(pinguim.x + 13, pinguim.y + 15, 5, 0, Math.PI * 2);
+    ctx.arc(pinguim.x + 27, pinguim.y + 15, 5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function desenharChao() {
+    ctx.fillStyle = "#7FDBFF";
+    ctx.fillRect(0, 350, canvas.width, 50);
+  }
+
+  function atualizar() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    desenharChao();
+    desenharPinguim();
+
+    pinguim.velocidadeY += gravidade;
+    pinguim.y += pinguim.velocidadeY;
+
+    if (pinguim.y + pinguim.altura >= 350) {
+      pinguim.y = 310;
+      pinguim.velocidadeY = 0;
+      pinguim.noChao = true;
+    }
+
+    requestAnimationFrame(atualizar);
+  }
+
+  document.addEventListener("keydown", function(e) {
+    if (e.code === "Space" && pinguim.noChao) {
+      pinguim.velocidadeY = forcaPulo;
+      pinguim.noChao = false;
+    }
+  });
+
+  atualizar();
+</script>
+</body>
+</html>
